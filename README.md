@@ -1,26 +1,50 @@
 # ROS 2 Patrol Robot Project
 
-## Steps to run
+## Prerequisites
 
-1. Build workspace:
+ROS 2 Jazzy installed.
+
+(Optional) Add to ~/.bashrc:
+
+source /opt/ros/jazzy/setup.bash
+export TURTLEBOT3_MODEL=waffle
+
+## Run
+
+1. Build workspace
+
 colcon build
 
-2. Source workspace:
+2. Source workspace
+
 source install/setup.bash
 
-3. Set TURTLEBOT3_MODEL=waffle
+3. Launch Gazebo
 
-4. Launch simulation:
 ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py
 
-5. Launch navigation:
-ros2 launch turtlebot3_navigation2 navigation2.launch.py use_sim_time:=True map:=maps/tb3_world_map.yaml
+4. Launch Navigation2
 
-6. Run patrol node:
+ros2 launch turtlebot3_navigation2 navigation2.launch.py \
+  use_sim_time:=True \
+  map:=maps/tb3_world_map.yaml
+
+5. In RViz, click "2D Pose Estimate" and initialize the robot pose.
+
+6. Run patrol node
+
 ros2 run patrol_robot patrol_node
 
-Output:
-The robot autonomously patrols predefined waypoints, avoids obstacles, logs visited waypoints with timestamps, and returns to the starting position.
-Logs are stored in /tmp/patrol_log.txt (used result_callback())
+## Expected Behavior
 
-Also implemented retry logic for robustness.
+- Robot autonomously patrols predefined waypoints.
+- Obstacle avoidance handled through Nav2.
+- Visited waypoints logged with timestamps.
+- Robot returns to the starting position after completing the patrol.
+- Retry logic handles rejected goals and transient failures.
+
+## Logs
+
+Patrol logs are written to:
+
+/tmp/patrol_log.txt
